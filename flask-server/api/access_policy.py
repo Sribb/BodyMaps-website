@@ -48,6 +48,9 @@ PUBLIC_ENDPOINT_METHODS = {
     # location are read server-side, never from the body. Only the write is public; the dashboard
     # reads (analytics.overview, analytics.meta) stay behind a session and the admin role.
     "analytics.collect": frozenset({"POST"}),
+    # A school counselor checks a volunteer's printed Second Look hours record by its code, without an account. It
+    # answers only for an existing code, returns only that record (no account, no answers) and is limited per IP.
+    "second_look.verify_record": frozenset({"GET", "HEAD"}),
 }
 
 # These are machine-to-machine routes, not public website features. An exact
@@ -61,7 +64,8 @@ WORKER_ENDPOINT_METHODS = {
     "api.get_pull_inference_job": frozenset({"GET", "HEAD"}),
 }
 
-API_BLUEPRINTS = frozenset({"api", "auth", "oauth", "admin", "assignments", "projects", "analytics", "education", "live_rooms"})
+API_BLUEPRINTS = frozenset({"api", "auth", "oauth", "admin", "assignments", "projects", "analytics", "education", "live_rooms",
+                            "second_look"})
 
 # PanTS is publicly released. Exactly the fixed8-scan Dataset showcase may be
 # viewed without an account, read-only. No prefix exemptions, USER_* cases,

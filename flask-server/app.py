@@ -22,6 +22,7 @@ from api.admin_blueprint import admin_blueprint
 from api.assignments_blueprint import assignments_blueprint
 from api.projects_blueprint import projects_blueprint
 from api.analytics_blueprint import analytics_blueprint
+from api.second_look_blueprint import second_look_blueprint
 from api.access_policy import install_access_policy
 from models.base import db
 from models.combined_labels import CombinedLabels
@@ -91,6 +92,7 @@ def create_app():
     app.register_blueprint(assignments_blueprint, url_prefix=f'{Constants.BASE_PATH}/api')
     app.register_blueprint(projects_blueprint, url_prefix=f'{Constants.BASE_PATH}/api')
     app.register_blueprint(analytics_blueprint, url_prefix=f'{Constants.BASE_PATH}/api')
+    app.register_blueprint(second_look_blueprint, url_prefix=f'{Constants.BASE_PATH}/api')
     install_access_policy(app, api_prefix=f"{Constants.BASE_PATH.rstrip('/')}/api")
 
     app.config['MAX_CONTENT_LENGTH'] = 2 * 1024 * 1024 * 1024  # 2 GB, for overcoming size limits in file uploads

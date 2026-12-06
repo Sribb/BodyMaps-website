@@ -65,6 +65,7 @@ ROUTE_PATTERNS = frozenset({
     "/account", "/account/plan", "/account/history", "/account/privacy",
     "/account/analytics", "/account/people",
     "/terms", "/privacy",
+    "/second-look", "/second-look/review", "/second-look/hours", "/second-look/verify",
 })
 
 # AI assistants a visit can be referred from, as the client names them (aiReferralSource in

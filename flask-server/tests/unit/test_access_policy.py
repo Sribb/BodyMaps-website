@@ -24,6 +24,7 @@ BLUEPRINT_MODULES = {
     "analytics_blueprint.py": "analytics",
     "education.py": "education",
     "live_rooms.py": "live_rooms",
+    "second_look_blueprint.py": "second_look",
 }
 
 
@@ -297,3 +298,12 @@ def test_websocket_handshake_requires_a_valid_session_and_keeps_health_public(mo
 
     asyncio.run(check())
     assert resolved == ["expired", "valid"]
+
+
+def test_the_only_public_second_look_route_is_the_hours_record_check():
+    """A counselor checks a printed hours record by its code without an account; every other Second Look route,
+    the volunteer's own hours page included, needs a session."""
+    second_look = {e for e in PUBLIC_ENDPOINT_METHODS if e.startswith("second_look.")}
+    assert second_look == {"second_look.verify_record"}
+    assert PUBLIC_ENDPOINT_METHODS["second_look.verify_record"] == frozenset({"GET", "HEAD"})
+    assert "second_look.volunteer_hours" not in PUBLIC_ENDPOINT_METHODS
