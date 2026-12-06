@@ -53,6 +53,7 @@ from models import project_scan as _project_scan  # noqa: F401,E402
 from models import scan_edit_lock as _scan_edit_lock  # noqa: F401,E402
 from models import password_reset as _password_reset  # noqa: F401,E402
 from models import email_verification as _email_verification  # noqa: F401,E402
+from models import second_look as _second_look  # noqa: F401,E402
 
 _engine = None
 _SessionLocal = None
