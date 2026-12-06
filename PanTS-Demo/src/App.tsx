@@ -52,6 +52,11 @@ const ContactPage = lazyRoute(() => import("./routes/ContactPage"));
 const SharePatientCard = lazyRoute(() => import("./routes/SharePatientCard"));
 // Charts over the three datasets; split out so the library page does not carry them.
 const StatisticsPage = lazyRoute(() => import("./routes/Statistics"));
+// Second Look: volunteers check AI outlines, managers see the ranked results and hand flagged cases to an expert.
+const SecondLookPage = lazyRoute(() => import("./secondLook/SecondLookPage"));
+const SecondLookReviewPage = lazyRoute(() => import("./secondLook/SecondLookReviewPage"));
+const SecondLookHoursPage = lazyRoute(() => import("./secondLook/SecondLookHoursPage"));
+const SecondLookVerifyPage = lazyRoute(() => import("./secondLook/SecondLookVerifyPage"));
 
 const BASENAME = import.meta.env.VITE_BASENAME;
 
@@ -168,7 +173,7 @@ function AuthSurface() {
   const { isAuthenticated, loading } = useAuth();
   const { pathname } = useLocation();
   const showcaseAccess = useShowcaseAccess(pathname, !isAuthenticated);
-  const publicPage = ["", "/upload", "/team", "/contact", "/dashboard", "/statistics", "/local-nifti", "/dicom", "/terms", "/privacy", "/reset-password", "/verify-email", "/signup", "/login"].includes(pathname.replace(/\/+$/, ""));
+  const publicPage = ["", "/upload", "/team", "/contact", "/dashboard", "/statistics", "/local-nifti", "/dicom", "/terms", "/privacy", "/reset-password", "/verify-email", "/signup", "/login", "/second-look/verify"].includes(pathname.replace(/\/+$/, ""));
   return <AuthModal standalone={!publicPage && showcaseAccess === false && !loading && !isAuthenticated} />;
 }
 
@@ -207,6 +212,8 @@ function App() {
                     <Route path="/contact" element={<ContactPage />} />
                     <Route path="/dashboard" element={<Homepage />} />
                     <Route path="/statistics" element={<StatisticsPage />} />
+                    {/* Public: a counselor checks a volunteer's printed hours record without an account. */}
+                    <Route path="/second-look/verify" element={<SecondLookVerifyPage />} />
                   </Route>
                   <Route path="/dicom" element={<VisualizationPage />} />
                   <Route path="/local-nifti" element={<VisualizationPage />} />
@@ -214,6 +221,9 @@ function App() {
                   <Route element={<ProtectedRoutes />}>
                     <Route element={<DesignShell />}>
                       <Route path="/assignments" element={<AssignmentsPage />} />
+                      <Route path="/second-look" element={<SecondLookPage />} />
+                      <Route path="/second-look/review" element={<SecondLookReviewPage />} />
+                      <Route path="/second-look/hours" element={<SecondLookHoursPage />} />
                       <Route path="/account" element={<SettingsPage />}>
                         <Route index element={<ProfileSettings />} />
                         <Route path="plan" element={<PlanSettings />} />

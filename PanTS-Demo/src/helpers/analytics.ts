@@ -75,6 +75,7 @@ const STATIC_ROUTES = new Set([
 	"/account", "/account/plan", "/account/history", "/account/privacy",
 	"/account/analytics", "/account/people", "/account/projects",
 	"/terms", "/privacy", "/team", "/contact", "/compare", "/compare-viewer",
+	"/second-look", "/second-look/review", "/second-look/hours", "/second-look/verify",
 ]);
 
 const PARAM_ROUTES: Record<string, string> = {

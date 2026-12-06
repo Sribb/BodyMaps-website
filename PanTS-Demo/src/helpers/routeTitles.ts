@@ -50,6 +50,12 @@ export function titleForPath(pathname: string): string {
 			return shaped(2, "Reconstruction");
 		case "upload":
 			return shaped(1, "Workspace");
+		case "second-look":
+			if (parts.length === 1) return named("Second Look");
+			if (second === "review") return shaped(2, "Second Look review");
+			if (second === "hours") return shaped(2, "Your volunteer hours");
+			if (second === "verify") return shaped(2, "Check volunteer hours");
+			return unrouted;
 		case "reset-password":
 			return shaped(1, "Reset password");
 		case "login":

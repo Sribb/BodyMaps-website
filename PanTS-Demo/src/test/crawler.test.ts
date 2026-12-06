@@ -157,8 +157,9 @@ describe("crawler-readable site", () => {
     }
   });
 
-  it("the sitemap covers every guest page except auth flows, local-file viewers and legal pages", () => {
-    const skip = new Set(["/upload", "/local-nifti", "/dicom", "/reset-password", "/verify-email", "/signup", "/login", "/terms", "/privacy"]);
+  it("the sitemap covers every guest page except auth flows, local-file viewers, legal pages and the hours-record check", () => {
+    const skip = new Set(["/upload", "/local-nifti", "/dicom", "/reset-password", "/verify-email", "/signup", "/login", "/terms", "/privacy",
+      "/second-look/verify"]);
     expect(new Set(sitemapPaths())).toEqual(new Set(publicPages().filter((p) => !skip.has(p))));
   });
 

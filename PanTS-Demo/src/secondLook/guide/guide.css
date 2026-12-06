@@ -1,0 +1,91 @@
+/* Second Look's learning guide: the Learn screens, the Guide overlay, the pictures with a circled mistake, and the
+   side-by-side comparison after a practice answer. Same visual language as secondLook.css. A phone stacks everything. */
+
+/* ---- a picture, optionally with a circle over it ---- */
+.sl-fig { margin: 0; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.sl-fig-frame { position: relative; display: block; line-height: 0; border-radius: 14px; overflow: hidden; background: #05070b; }
+.sl-fig-frame img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-select: none; }
+.sl-fig figcaption { font-size: 13.5px; font-weight: 650; color: #1f2740; }
+.sl-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.sl-ring-halo { fill: none; stroke: rgba(0, 0, 0, 0.7); stroke-width: 6px; }
+.sl-ring-line { fill: none; stroke: #fb8c2b; stroke-width: 3px; }
+.sl-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+
+/* ---- the Learn screens ---- */
+.sl-learn-card { padding: 24px 26px; }
+.sl-learn-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.sl-tabs { display: flex; gap: 4px; }
+.sl-tab { font: inherit; font-size: 13.5px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: none; background: none; color: #5a6175; cursor: pointer; }
+.sl-tab:hover { background: #f1f3f8; }
+.sl-tab.is-on { background: #eef3fb; color: #002d72; }
+.sl-tab:focus-visible { outline: 3px solid rgba(0, 45, 114, 0.4); outline-offset: 2px; }
+.sl-step-count { font-size: 13px; color: #7a8196; font-variant-numeric: tabular-nums; }
+.sl-bar { height: 3px; margin: 10px 0 18px; border-radius: 999px; background: #eceff5; overflow: hidden; }
+.sl-bar > span { display: block; height: 100%; background: #002d72; border-radius: 999px; transition: width 0.25s ease; }
+.sl-learn-lead { margin: 0; max-width: 640px; font-size: 17px; line-height: 1.6; color: #2b3348; }
+.sl-learn-lead .sl-kbd { margin-right: 6px; vertical-align: 1px; }
+.sl-single { max-width: 340px; }
+.sl-tip-list { margin: 0; padding-left: 22px; display: grid; gap: 10px; font-size: 17px; line-height: 1.6; color: #1f2740; max-width: 640px; }
+.sl-learn-title { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: clamp(24px, 2.8vw, 30px); font-weight: 650; letter-spacing: -0.025em; color: #0b1f4a; scroll-margin-top: 24px; }
+.sl-learn-title:focus { outline: none; }
+.sl-learn-title:focus-visible { outline: 3px solid rgba(0, 45, 114, 0.4); outline-offset: 4px; border-radius: 6px; }
+.sl-learn-body { display: flex; flex-direction: column; gap: 18px; }
+.sl-learn-points { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; max-width: 760px; }
+.sl-learn-points li { position: relative; padding-left: 22px; font-size: 16px; line-height: 1.6; color: #2b3348; }
+.sl-learn-points li::before { content: ""; position: absolute; left: 4px; top: 0.62em; width: 8px; height: 8px; border-radius: 999px; background: #22d3ee; box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.25); }
+.sl-map { margin: 0; display: flex; flex-direction: column; gap: 10px; max-width: 520px; }
+.sl-map img { display: block; width: 100%; height: auto; border-radius: 16px; background: #05070b; }
+.sl-legend { display: flex; flex-wrap: wrap; gap: 6px 8px; list-style: none; margin: 0; padding: 0; }
+.sl-legend li { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #1f2740; background: #f4f6fa; border-radius: 999px; padding: 3px 10px 3px 6px; }
+.sl-swatch { width: 12px; height: 12px; border-radius: 4px; border: 1px solid rgba(15, 23, 42, 0.25); flex: none; }
+
+.sl-organ-facts { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; max-width: 680px; }
+.sl-organ-facts dt { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #5a6a8a; }
+.sl-organ-facts dd { margin: 2px 0 0; font-size: 15px; line-height: 1.5; color: #1f2740; }
+
+.sl-example { margin-top: 12px; }
+.sl-example-title { margin: 0 0 8px; font-size: 14px; color: #3b4258; }
+.sl-example .sl-pair, .sl-learn-screen .sl-pair { max-width: 600px; }
+.sl-scale-note { margin: 0 0 14px; padding: 10px 14px; border-radius: 12px; background: #fff6e8; border: 1px solid rgba(214, 120, 0, 0.35); font-size: 15px; line-height: 1.5; color: #4a2f00; }
+
+.sl-learn-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 24px; }
+
+/* ---- the Guide overlay ---- */
+.sl-overlay { position: fixed; inset: 0; z-index: 320; background: rgba(10, 16, 32, 0.55); display: flex; align-items: flex-start; justify-content: center; padding: 4vh 16px 16px; overflow: auto; }
+.sl-overlay-box { width: min(960px, 100%); max-height: 92vh; display: flex; flex-direction: column; background: #fff; border-radius: 22px; box-shadow: 0 30px 80px rgba(10, 16, 32, 0.45); outline: none; color: #0f172a; }
+.sl-overlay-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px 4px 24px; }
+.sl-overlay-title { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #5a6a8a; }
+.sl-overlay-x { width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; border: none; border-radius: 999px; background: #eef0f5; color: #3b4258; cursor: pointer; }
+.sl-overlay-x:hover { background: #dfe3ee; }
+/* The icon collapsed to under 2 px inside the round button (a flex item with no basis); give it its own size. */
+.sl-overlay-x svg { flex: none; width: 20px; height: 20px; }
+.sl-overlay-x:focus-visible { outline: 3px solid rgba(0, 45, 114, 0.45); outline-offset: 2px; }
+.sl-overlay-body { padding: 4px 24px 22px; overflow: auto; }
+
+/* ---- practice: this outline next to the correct one ---- */
+.sl-compare { margin: 12px 0 14px; }
+.sl-compare-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; margin-bottom: 10px; }
+.sl-compare-note { margin: 0; font-size: 15px; font-weight: 600; color: #1f2740; }
+.sl-compare-picks { display: flex; flex-wrap: wrap; gap: 6px; }
+.sl-pick { font: inherit; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(15, 23, 42, 0.18); background: #fff; color: #1f2740; cursor: pointer; }
+.sl-pick:hover { border-color: rgba(0, 45, 114, 0.45); }
+.sl-pick--on { background: #002d72; border-color: #002d72; color: #fff; }
+.sl-pick:focus-visible { outline: 3px solid rgba(0, 45, 114, 0.4); outline-offset: 2px; }
+.sl-pick-dot { width: 8px; height: 8px; border-radius: 999px; background: #fb8c2b; }
+.sl-compare .sl-pair { max-width: 680px; }
+
+@media (prefers-reduced-motion: no-preference) {
+	.sl-learn-screen { animation: sl-in 0.24s ease-out; }
+	.sl-overlay-box { animation: sl-in 0.2s ease-out; }
+}
+
+@media (max-width: 640px) {
+	.sl-learn-card { padding: 18px 16px; }
+	.sl-pair { grid-template-columns: 1fr; }
+	.sl-organ-facts { grid-template-columns: 1fr; }
+	.sl-tabs { order: 2; width: 100%; }
+	.sl-overlay { padding: 0; }
+	.sl-overlay-box { width: 100%; max-height: none; min-height: 100%; border-radius: 0; }
+	.sl-overlay-body { padding: 4px 16px 20px; }
+	.sl-learn-nav .sl-btn { flex: 1; }
+}

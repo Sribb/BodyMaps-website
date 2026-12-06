@@ -28,6 +28,14 @@ describe("routePattern", () => {
 		expect(routePattern("/account/plan")).toBe("/account/plan");
 	});
 
+	it("counts every Second Look page", () => {
+		expect(routePattern("/second-look")).toBe("/second-look");
+		expect(routePattern("/second-look/review")).toBe("/second-look/review");
+		expect(routePattern("/second-look/hours")).toBe("/second-look/hours");
+		expect(routePattern("/second-look/verify")).toBe("/second-look/verify");
+		expect(routePattern("/second-look/anything-else")).toBeNull();
+	});
+
 	it("reduces a case URL to its pattern, dropping the id", () => {
 		expect(routePattern("/case/BDMAP_00000123")).toBe("/case/:caseId");
 		expect(routePattern("/session/8f3c-4e21")).toBe("/session/:sessionId");
